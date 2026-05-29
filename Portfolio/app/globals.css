@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    linear-gradient(180deg, rgba(5, 6, 13, 0.88), #05060d 34%),
+    radial-gradient(circle at top left, rgba(35, 213, 255, 0.16), transparent 35%),
+    radial-gradient(circle at top right, rgba(157, 78, 221, 0.16), transparent 34%),
+    #05060d;
+}
+
+::selection {
+  background: rgba(35, 213, 255, 0.32);
+  color: white;
+}
+
+.glass {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 80px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+}
+
+.scanline {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 100% 8px;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #ffffff, #23d5ff 36%, #ff3df2 72%, #2fffc5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grid-mask {
+  background-image:
+    linear-gradient(rgba(35, 213, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(35, 213, 255, 0.08) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+}

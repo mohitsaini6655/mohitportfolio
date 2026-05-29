@@ -1,0 +1,1604 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mohit Saini | Robotics & AI Portfolio</title>
+    <meta
+      name="description"
+      content="Professional futuristic portfolio of Mohit Saini, Robotics Enthusiast, AI & Computer Vision Developer from Jaipur, India."
+    />
+    <style>
+      :root {
+        --bg: #05060d;
+        --panel: rgba(255, 255, 255, 0.07);
+        --line: rgba(255, 255, 255, 0.13);
+        --text: #ffffff;
+        --muted: rgba(255, 255, 255, 0.68);
+        --soft: rgba(255, 255, 255, 0.46);
+        --ion: #23d5ff;
+        --plasma: #9d4edd;
+        --mint: #2fffc5;
+        --signal: #ff3df2;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 18% 12%, rgba(35, 213, 255, 0.2), transparent 30%),
+          radial-gradient(circle at 80% 0%, rgba(157, 78, 221, 0.22), transparent 34%),
+          linear-gradient(180deg, #05060d, #070914 50%, #05060d);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(35, 213, 255, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(35, 213, 255, 0.07) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: linear-gradient(to bottom, black, transparent 80%);
+        z-index: -2;
+      }
+
+      canvas {
+        position: fixed;
+        inset: 0;
+        z-index: -3;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        border-bottom: 1px solid var(--line);
+        background: rgba(5, 6, 13, 0.72);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav-inner {
+        width: min(1180px, calc(100% - 32px));
+        margin: auto;
+        min-height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .mark {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(35, 213, 255, 0.45);
+        border-radius: 8px;
+        background: rgba(35, 213, 255, 0.1);
+        box-shadow: 0 0 30px rgba(35, 213, 255, 0.22);
+      }
+
+      .links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .links a {
+        padding: 10px 12px;
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .links a:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+      }
+
+      .section {
+        width: min(1180px, calc(100% - 32px));
+        margin: auto;
+        padding: 104px 0;
+        perspective: 1200px;
+      }
+
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: center;
+        gap: 42px;
+        padding-top: 92px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+        padding: 9px 12px;
+        border: 1px solid rgba(35, 213, 255, 0.28);
+        border-radius: 8px;
+        color: var(--ion);
+        background: rgba(35, 213, 255, 0.08);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--mint);
+        box-shadow: 0 0 18px var(--mint);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        max-width: 760px;
+        font-size: clamp(48px, 8vw, 92px);
+        line-height: 0.98;
+        letter-spacing: 0;
+      }
+
+      .gradient {
+        background: linear-gradient(90deg, white, var(--ion) 35%, var(--signal) 72%, var(--mint));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .typing {
+        margin-top: 24px;
+        min-height: 36px;
+        font-size: clamp(22px, 3vw, 34px);
+        font-weight: 800;
+      }
+
+      .subtitle-line {
+        margin-top: 18px;
+        color: rgba(255, 255, 255, 0.86);
+        font-size: clamp(18px, 2.2vw, 26px);
+        font-weight: 800;
+      }
+
+      .hero-degree {
+        display: block;
+        margin-top: 12px;
+        font-size: clamp(30px, 5vw, 62px);
+        line-height: 1.04;
+      }
+
+      .lead {
+        margin-top: 20px;
+        max-width: 680px;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.8;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 0 18px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.06);
+        color: white;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .btn.primary {
+        border-color: white;
+        background: white;
+        color: #05060d;
+      }
+
+      .btn.neon {
+        border-color: rgba(35, 213, 255, 0.42);
+        background: rgba(35, 213, 255, 0.1);
+        box-shadow: 0 0 30px rgba(35, 213, 255, 0.2);
+      }
+
+      .robot-stage {
+        position: relative;
+        min-height: 560px;
+        display: grid;
+        place-items: center;
+        perspective: 1100px;
+      }
+
+      .portrait-stage {
+        position: relative;
+        min-height: 590px;
+        display: grid;
+        place-items: center;
+        perspective: 1200px;
+      }
+
+      .portrait-shell {
+        position: relative;
+        width: clamp(320px, 38vw, 500px);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        transform-style: preserve-3d;
+        animation: portraitFloat 5.4s ease-in-out infinite;
+        filter: drop-shadow(0 34px 70px rgba(0, 0, 0, 0.45));
+      }
+
+      .portrait-shell::before {
+        content: "";
+        position: absolute;
+        inset: -20px;
+        border-radius: 50%;
+        background: conic-gradient(from 0deg, var(--ion), var(--plasma), var(--signal), var(--mint), var(--ion));
+        animation: spin 8s linear infinite;
+        filter: blur(0.2px);
+        opacity: 0.94;
+        z-index: 0;
+      }
+
+      .portrait-shell::after {
+        content: "";
+        position: absolute;
+        inset: -64px;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle, rgba(35, 213, 255, 0.24), transparent 58%),
+          radial-gradient(circle at 70% 28%, rgba(157, 78, 221, 0.24), transparent 42%);
+        filter: blur(18px);
+        z-index: -1;
+      }
+
+      .portrait-frame {
+        position: relative;
+        z-index: 1;
+        width: calc(100% - 24px);
+        aspect-ratio: 1;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.24),
+          0 0 42px rgba(35, 213, 255, 0.28),
+          0 0 80px rgba(157, 78, 221, 0.16);
+        backdrop-filter: blur(18px);
+        transition: transform 0.35s ease;
+      }
+
+      .portrait-frame:hover {
+        transform: scale(1.035);
+      }
+
+      .portrait-frame img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center top;
+        transform: scale(1.06);
+      }
+
+      .portrait-orbit {
+        position: absolute;
+        inset: -42px;
+        border: 1px solid rgba(35, 213, 255, 0.16);
+        border-radius: 50%;
+        animation: spin 14s linear infinite reverse;
+      }
+
+      .tech-badge {
+        position: absolute;
+        z-index: 2;
+        min-width: 92px;
+        padding: 10px 12px;
+        border: 1px solid rgba(35, 213, 255, 0.26);
+        border-radius: 999px;
+        background: rgba(5, 6, 13, 0.72);
+        color: rgba(255, 255, 255, 0.82);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28), 0 0 24px rgba(35, 213, 255, 0.12);
+        backdrop-filter: blur(14px);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-align: center;
+        text-transform: uppercase;
+        animation: float 4.6s ease-in-out infinite;
+      }
+
+      .tech-badge.ai {
+        left: 4%;
+        top: 16%;
+      }
+
+      .tech-badge.iot {
+        right: 1%;
+        top: 26%;
+        animation-delay: -1.2s;
+      }
+
+      .tech-badge.robotics {
+        left: 0;
+        bottom: 20%;
+        animation-delay: -2s;
+      }
+
+      .tech-badge.startup {
+        right: 5%;
+        bottom: 14%;
+        animation-delay: -3s;
+      }
+
+      .portrait-particle {
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--ion);
+        box-shadow: 0 0 18px var(--ion);
+        animation: float 3.8s ease-in-out infinite;
+      }
+
+      .portrait-particle.p1 {
+        left: 18%;
+        top: 8%;
+      }
+
+      .portrait-particle.p2 {
+        right: 18%;
+        top: 10%;
+        background: var(--plasma);
+        box-shadow: 0 0 18px var(--plasma);
+        animation-delay: -1.4s;
+      }
+
+      .portrait-particle.p3 {
+        right: 12%;
+        bottom: 8%;
+        background: var(--mint);
+        box-shadow: 0 0 18px var(--mint);
+        animation-delay: -2.2s;
+      }
+
+      .halo {
+        position: absolute;
+        width: min(480px, 90vw);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle, rgba(35, 213, 255, 0.16), transparent 58%),
+          conic-gradient(from 90deg, rgba(35, 213, 255, 0), rgba(35, 213, 255, 0.55), rgba(255, 61, 242, 0.42), rgba(35, 213, 255, 0));
+        filter: blur(2px);
+        animation: spin 12s linear infinite;
+      }
+
+      .robot {
+        position: relative;
+        width: 230px;
+        height: 420px;
+        transform-style: preserve-3d;
+        animation: robotFloat 5s ease-in-out infinite;
+        filter: drop-shadow(0 36px 50px rgba(0, 0, 0, 0.38));
+      }
+
+      .head,
+      .torso,
+      .arm,
+      .leg,
+      .foot {
+        position: absolute;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(35, 213, 255, 0.14) 48%, rgba(157, 78, 221, 0.45));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 24px 60px rgba(0, 0, 0, 0.35);
+      }
+
+      .head {
+        left: 57px;
+        top: 0;
+        width: 116px;
+        height: 96px;
+        border-radius: 38px 38px 32px 32px;
+      }
+
+      .visor {
+        position: absolute;
+        left: 24px;
+        top: 38px;
+        width: 68px;
+        height: 12px;
+        border-radius: 999px;
+        background: var(--ion);
+        box-shadow: 0 0 22px var(--ion);
+      }
+
+      .torso {
+        left: 44px;
+        top: 120px;
+        width: 142px;
+        height: 150px;
+        border-radius: 48px;
+      }
+
+      .core {
+        position: absolute;
+        left: 43px;
+        top: 52px;
+        width: 56px;
+        height: 56px;
+        border: 2px solid var(--ion);
+        border-radius: 50%;
+        box-shadow: 0 0 24px rgba(35, 213, 255, 0.7);
+      }
+
+      .arm {
+        top: 135px;
+        width: 34px;
+        height: 132px;
+        border-radius: 999px;
+      }
+
+      .arm.left {
+        left: 0;
+        transform: rotate(12deg);
+      }
+
+      .arm.right {
+        right: 0;
+        transform: rotate(-12deg);
+      }
+
+      .leg {
+        top: 276px;
+        width: 42px;
+        height: 110px;
+        border-radius: 999px;
+      }
+
+      .leg.left {
+        left: 58px;
+      }
+
+      .leg.right {
+        right: 58px;
+      }
+
+      .foot {
+        bottom: 0;
+        width: 70px;
+        height: 24px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      .foot.left {
+        left: 40px;
+      }
+
+      .foot.right {
+        right: 40px;
+      }
+
+      .panel {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 80px rgba(0, 0, 0, 0.28);
+        backdrop-filter: blur(18px);
+        transform-style: preserve-3d;
+        transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      }
+
+      .panel::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        transform: translateX(-120%);
+        transition: transform 0.7s ease;
+      }
+
+      .panel:hover {
+        border-color: rgba(35, 213, 255, 0.38);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 28px 90px rgba(0, 0, 0, 0.36), 0 0 34px rgba(35, 213, 255, 0.12);
+      }
+
+      .panel:hover::after {
+        transform: translateX(120%);
+      }
+
+      .holo-base {
+        position: absolute;
+        bottom: 60px;
+        width: min(420px, 86vw);
+        aspect-ratio: 3 / 1;
+        border: 1px solid rgba(35, 213, 255, 0.26);
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(35, 213, 255, 0.18), transparent 62%);
+        box-shadow: 0 0 42px rgba(35, 213, 255, 0.2), inset 0 0 26px rgba(255, 61, 242, 0.12);
+        transform: rotateX(72deg);
+      }
+
+      .holo-base::before,
+      .holo-base::after {
+        content: "";
+        position: absolute;
+        inset: 14%;
+        border: 1px solid rgba(255, 61, 242, 0.28);
+        border-radius: inherit;
+      }
+
+      .holo-base::after {
+        inset: 28%;
+        border-color: rgba(47, 255, 197, 0.24);
+      }
+
+      .float-card {
+        position: absolute;
+        padding: 14px;
+        min-width: 164px;
+        color: var(--muted);
+        font-size: 12px;
+        animation: float 5s ease-in-out infinite;
+      }
+
+      .float-card strong {
+        display: block;
+        margin-bottom: 4px;
+        color: white;
+      }
+
+      .float-card.one {
+        left: 0;
+        top: 110px;
+      }
+
+      .float-card.two {
+        right: 0;
+        bottom: 120px;
+        animation-delay: -1.4s;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        padding: 34px 0 0;
+      }
+
+      .stat {
+        padding: 22px;
+        text-align: center;
+      }
+
+      .stat b {
+        display: block;
+        font-size: 34px;
+      }
+
+      .stat span {
+        display: block;
+        margin-top: 8px;
+        color: var(--soft);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .title {
+        max-width: 760px;
+        margin: 0 auto 42px;
+        text-align: center;
+      }
+
+      .title small {
+        color: var(--ion);
+        font-weight: 900;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+      }
+
+      .title h2 {
+        margin-top: 14px;
+        font-size: clamp(32px, 5vw, 58px);
+        line-height: 1.05;
+      }
+
+      .title p {
+        margin-top: 16px;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .brand-title {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        flex-wrap: wrap;
+      }
+
+      .dairy-logo {
+        width: clamp(76px, 9vw, 118px);
+        aspect-ratio: 1;
+        display: inline-grid;
+        place-items: center;
+        padding: 8px;
+        border: 1px solid rgba(35, 213, 255, 0.24);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28), 0 0 30px rgba(35, 213, 255, 0.14);
+        backdrop-filter: blur(16px);
+      }
+
+      .dairy-logo img {
+        width: 100%;
+        height: 100%;
+        border-radius: 16px;
+        display: block;
+        object-fit: cover;
+      }
+
+      .about-grid,
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 18px;
+      }
+
+      .pad {
+        padding: 28px;
+      }
+
+      .copy {
+        color: var(--muted);
+        line-height: 1.85;
+      }
+
+      .socials,
+      .skills,
+      .projects,
+      .achievements {
+        display: grid;
+        gap: 14px;
+      }
+
+      .socials {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 22px;
+      }
+
+      .socials a {
+        padding: 15px;
+        color: var(--muted);
+      }
+
+      .founder-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .founder-stats div {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.045);
+        padding: 16px;
+      }
+
+      .founder-stats b {
+        display: none;
+      }
+
+      .founder-stats span {
+        display: block;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .dairy-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 18px;
+      }
+
+      .startup-hero-card h3 {
+        font-size: clamp(30px, 4vw, 48px);
+        line-height: 1.08;
+        margin-bottom: 18px;
+      }
+
+      .focus-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .focus-tags span {
+        border: 1px solid rgba(35, 213, 255, 0.22);
+        border-radius: 999px;
+        background: rgba(35, 213, 255, 0.08);
+        color: rgba(255, 255, 255, 0.78);
+        padding: 8px 11px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .metric-dashboard {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .metric {
+        min-height: 132px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+
+      .metric b {
+        color: white;
+        font-size: 38px;
+        line-height: 1;
+      }
+
+      .metric span {
+        margin-top: 10px;
+        color: var(--soft);
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .feature-card {
+        min-height: 210px;
+        padding: 22px;
+      }
+
+      .feature-card strong {
+        display: block;
+        color: var(--mint);
+        font-size: 20px;
+        margin-bottom: 14px;
+      }
+
+      .feature-card p {
+        color: var(--muted);
+        line-height: 1.72;
+      }
+
+      .roadmap {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .roadmap::before {
+        content: "";
+        position: absolute;
+        left: 8%;
+        right: 8%;
+        top: 32px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(35, 213, 255, 0.65), rgba(255, 61, 242, 0.45), transparent);
+      }
+
+      .road-step {
+        min-height: 178px;
+        padding: 22px;
+      }
+
+      .road-step span {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid rgba(35, 213, 255, 0.34);
+        border-radius: 50%;
+        background: rgba(5, 6, 13, 0.9);
+        color: var(--ion);
+        font-size: 12px;
+        font-weight: 900;
+        position: relative;
+        z-index: 1;
+      }
+
+      .road-step strong {
+        display: block;
+        margin-top: 20px;
+        color: white;
+        font-size: 18px;
+      }
+
+      .road-step p {
+        margin-top: 10px;
+        color: var(--muted);
+        line-height: 1.65;
+        font-size: 14px;
+      }
+
+      .skills {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .skill {
+        padding: 18px;
+      }
+
+      .skill-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .bar {
+        height: 8px;
+        margin-top: 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+      }
+
+      .bar i {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--ion), var(--plasma), var(--mint));
+      }
+
+      .projects {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .project {
+        min-height: 320px;
+        padding: 24px;
+        transition: transform 0.25s ease, border-color 0.25s ease;
+      }
+
+      .project:hover {
+        transform: translateY(-12px) rotateX(4deg) rotateY(-4deg);
+        border-color: rgba(35, 213, 255, 0.46);
+      }
+
+      .chip {
+        display: inline-flex;
+        padding: 7px 10px;
+        border: 1px solid rgba(157, 78, 221, 0.36);
+        border-radius: 999px;
+        color: #dca7ff;
+        background: rgba(157, 78, 221, 0.1);
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .project h3 {
+        margin-top: 24px;
+        font-size: 22px;
+      }
+
+      .project p {
+        margin-top: 12px;
+        min-height: 112px;
+        color: var(--muted);
+        line-height: 1.7;
+        font-size: 14px;
+      }
+
+      .stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+      }
+
+      .stack span {
+        padding: 6px 9px;
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 999px;
+        color: var(--soft);
+        font-size: 12px;
+      }
+
+      .timeline {
+        max-width: 880px;
+        margin: auto;
+      }
+
+      .event {
+        position: relative;
+        padding: 0 0 18px 26px;
+        border-left: 1px solid rgba(35, 213, 255, 0.28);
+      }
+
+      .event::before {
+        content: "";
+        position: absolute;
+        left: -7px;
+        top: 4px;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: var(--ion);
+        box-shadow: 0 0 18px var(--ion);
+      }
+
+      .event .panel {
+        padding: 20px;
+      }
+
+      .event b {
+        color: var(--ion);
+        font-size: 14px;
+      }
+
+      .event h3 {
+        margin-top: 8px;
+      }
+
+      .event p {
+        margin-top: 10px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .achievements {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .achievement {
+        min-height: 190px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .achievement strong {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--mint);
+        font-size: 22px;
+      }
+
+      .achievement .index {
+        display: inline-grid;
+        width: 42px;
+        height: 42px;
+        margin-bottom: 20px;
+        place-items: center;
+        border: 1px solid rgba(35, 213, 255, 0.32);
+        border-radius: 10px;
+        color: var(--ion);
+        background: rgba(35, 213, 255, 0.08);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        padding: 14px 15px;
+        font: inherit;
+        outline: none;
+      }
+
+      .form-status {
+        display: none;
+        border: 1px solid rgba(47, 255, 197, 0.28);
+        border-radius: 8px;
+        background: rgba(47, 255, 197, 0.08);
+        color: rgba(255, 255, 255, 0.78);
+        padding: 13px 14px;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .form-status.show {
+        display: block;
+      }
+
+      textarea {
+        min-height: 150px;
+        resize: vertical;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      form {
+        display: grid;
+        gap: 12px;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 30px 16px;
+        text-align: center;
+        color: var(--soft);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+
+      .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-18px);
+        }
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes robotFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotateX(7deg) rotateY(-10deg);
+        }
+        50% {
+          transform: translateY(-20px) rotateX(4deg) rotateY(12deg);
+        }
+      }
+
+      @keyframes portraitFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotateX(5deg) rotateY(-7deg);
+        }
+        50% {
+          transform: translateY(-18px) rotateX(2deg) rotateY(8deg);
+        }
+      }
+
+      @media (max-width: 980px) {
+        .links {
+          display: none;
+        }
+
+        .hero,
+        .about-grid,
+        .contact-grid,
+        .dairy-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .robot-stage,
+        .portrait-stage {
+          min-height: 440px;
+          order: -1;
+          margin-top: 16px;
+        }
+
+        .stats,
+        .skills,
+        .projects,
+        .achievements,
+        .feature-grid,
+        .roadmap {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .roadmap::before {
+          display: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .section {
+          padding: 78px 0;
+        }
+
+        .hero {
+          padding-top: 92px;
+        }
+
+        .stats,
+        .skills,
+        .projects,
+        .achievements,
+        .feature-grid,
+        .roadmap,
+        .metric-dashboard,
+        .founder-stats,
+        .socials,
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .robot {
+          transform: scale(0.84);
+        }
+
+        .portrait-stage {
+          min-height: 390px;
+        }
+
+        .portrait-shell {
+          width: min(78vw, 360px);
+        }
+
+        .tech-badge {
+          display: none;
+        }
+
+        .float-card {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="space"></canvas>
+
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="#home"><span class="mark">MS</span> Mohit Saini</a>
+        <nav class="links">
+          <a href="#about">About</a>
+          <a href="#dairywalla">DairyWalla</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="section hero">
+        <div class="reveal">
+          <div class="eyebrow"><span class="dot"></span> Startup Founder + Technology Innovator</div>
+          <h1>Mohit Saini <span class="hero-degree gradient">Electronics & Communication Engineer</span></h1>
+          <p class="subtitle-line">Startup Founder | Product Strategist | Robotics & AI Developer</p>
+          <div class="typing gradient" id="typing">Technology Innovator</div>
+          <p class="lead">
+            Building digital solutions that solve real-world business problems through technology,
+            innovation, AI, IoT, and product thinking.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn neon" href="#dairywalla">Explore DairyWalla</a>
+            <a class="btn neon" href="public/resume.pdf" download>Download Resume</a>
+            <a class="btn" href="#contact">Contact Me</a>
+          </div>
+          <div class="stats">
+            <div class="panel stat"><b>5+</b><span>Projects</span></div>
+            <div class="panel stat"><b>1</b><span>Startup</span></div>
+            <div class="panel stat"><b>6+</b><span>Certifications</span></div>
+            <div class="panel stat"><b>3</b><span>Hackathon Ranks</span></div>
+          </div>
+        </div>
+
+        <div class="portrait-stage reveal">
+          <div class="portrait-shell" id="portraitTilt" aria-label="Professional portrait of Mohit Saini">
+            <span class="portrait-orbit"></span>
+            <span class="portrait-particle p1"></span>
+            <span class="portrait-particle p2"></span>
+            <span class="portrait-particle p3"></span>
+            <span class="tech-badge ai">AI</span>
+            <span class="tech-badge iot">IoT</span>
+            <span class="tech-badge robotics">Robotics</span>
+            <span class="tech-badge startup">Startup</span>
+            <div class="portrait-frame">
+              <img src="public/hero-office-portrait.jpg" alt="Mohit Saini professional portrait" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <div class="about-grid">
+          <div class="panel pad reveal">
+            <div class="eyebrow"><span class="dot"></span> About Me</div>
+            <h2>Founder mindset with engineering execution.</h2>
+            <div class="founder-stats">
+              <div><span>Startup Founder</span></div>
+              <div><span>Product Strategy</span></div>
+              <div><span>Problem Solver</span></div>
+            </div>
+          </div>
+          <div class="panel pad reveal">
+            <p class="copy">
+              Hi, I'm Mohit Saini, an Electronics & Communication Engineering student, product enthusiast, and startup founder.
+              I enjoy identifying real-world business problems and transforming them into practical digital solutions.
+              My strength lies in product thinking, business analysis, feature planning, workflow design, and guiding ideas
+              from concept to execution.
+            </p>
+            <p class="copy" style="margin-top: 16px">
+              As the Founder of DairyWalla, I played a key role in identifying industry challenges, defining the product
+              vision, designing user workflows, planning features, validating business requirements, and guiding the overall
+              product development process.
+            </p>
+            <p class="copy" style="margin-top: 16px">
+              I am passionate about startups, technology, innovation, AI, IoT, robotics, and building products that create
+              real impact. My goal is to build scalable technology solutions that simplify businesses and improve everyday
+              operations.
+            </p>
+            <div class="socials">
+              <a class="panel" href="mailto:sk.mohit.saini123@gmail.com">Email: sk.mohit.saini123@gmail.com</a>
+              <a class="panel" target="_blank" href="https://github.com/mohitsaini6655">GitHub: mohitsaini6655</a>
+              <a class="panel" target="_blank" href="https://www.linkedin.com/in/mohit-saini-298066335">LinkedIn Profile</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dairywalla" class="section">
+        <div class="title reveal">
+          <small>Startup Showcase</small>
+          <h2 class="brand-title">
+            <span class="dairy-logo"><img src="public/dairywalla-logo.jpeg" alt="DairyWalla logo" /></span>
+            <span class="gradient">DairyWalla</span>
+          </h2>
+          <p>Founder & Product Lead building a B2B digital catalog and order management platform for dairy and ice-cream distributors.</p>
+        </div>
+        <div class="dairy-grid">
+          <div class="panel pad reveal startup-hero-card">
+            <div class="eyebrow"><span class="dot"></span> Founder & Product Lead</div>
+            <h3>From market problem to product roadmap.</h3>
+            <p class="copy">
+              DairyWalla is designed to help distributors manage product catalogs, shopkeeper orders,
+              business workflows, and operational communication with a cleaner digital system.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="https://dairywalla.in" target="_blank" rel="noopener">Visit DairyWalla.in</a>
+            </div>
+            <div class="focus-tags">
+              <span>Product Strategy</span><span>Startup Building</span><span>Business Analysis</span>
+              <span>User Experience</span><span>Workflow Design</span><span>Market Research</span>
+            </div>
+          </div>
+          <div class="metric-dashboard reveal">
+            <div class="panel metric"><b class="counter" data-count="2">0</b><span>User Groups</span></div>
+            <div class="panel metric"><b class="counter" data-count="6">0</b><span>Focus Areas</span></div>
+            <div class="panel metric"><b class="counter" data-count="1">0</b><span>B2B Platform</span></div>
+            <div class="panel metric"><b>0→1</b><span>Founder Journey</span></div>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <div class="panel feature-card reveal"><strong>Problem Discovery</strong><p>Identified distributor and shopkeeper pain points, business gaps, and market opportunity.</p></div>
+          <div class="panel feature-card reveal"><strong>Product Vision</strong><p>Defined the roadmap, core platform direction, and practical launch priorities.</p></div>
+          <div class="panel feature-card reveal"><strong>Workflow Design</strong><p>Designed catalog, ordering, distributor, and shopkeeper workflows for smoother operations.</p></div>
+          <div class="panel feature-card reveal"><strong>Execution Guidance</strong><p>Coordinated requirements, product decisions, user experience, branding, and positioning.</p></div>
+        </div>
+
+        <div class="roadmap reveal">
+          <div class="road-step panel"><span>01</span><strong>Research</strong><p>Industry study, user research, and requirement validation.</p></div>
+          <div class="road-step panel"><span>02</span><strong>Define</strong><p>Product vision, feature planning, and business workflow mapping.</p></div>
+          <div class="road-step panel"><span>03</span><strong>Design</strong><p>Distributor and shopkeeper UX, platform structure, and brand direction.</p></div>
+          <div class="road-step panel"><span>04</span><strong>Launch</strong><p>Guiding development from concept toward a usable B2B product.</p></div>
+        </div>
+      </section>
+
+      <section id="skills" class="section">
+        <div class="title reveal">
+          <small>Skill Matrix</small>
+          <h2>AI, robotics, embedded systems, and design.</h2>
+          <p>Resume-backed technical strengths for internships, hackathons, freelancing, and research labs.</p>
+        </div>
+        <div class="skills">
+          <div class="panel skill reveal"><div class="skill-head">Python <span>92%</span></div><div class="bar"><i style="width:92%"></i></div></div>
+          <div class="panel skill reveal"><div class="skill-head">ROS2 <span>88%</span></div><div class="bar"><i style="width:88%"></i></div></div>
+          <div class="panel skill reveal"><div class="skill-head">OpenCV <span>86%</span></div><div class="bar"><i style="width:86%"></i></div></div>
+          <div class="panel skill reveal"><div class="skill-head">AI/ML <span>84%</span></div><div class="bar"><i style="width:84%"></i></div></div>
+          <div class="panel skill reveal"><div class="skill-head">C / C++ <span>82%</span></div><div class="bar"><i style="width:82%"></i></div></div>
+          <div class="panel skill reveal"><div class="skill-head">Arduino / ESP8266 <span>82%</span></div><div class="bar"><i style="width:82%"></i></div></div>
+          <div class="panel skill reveal"><div class="skill-head">IoT Systems <span>80%</span></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="panel skill reveal"><div class="skill-head">3D Mechanical Design <span>76%</span></div><div class="bar"><i style="width:76%"></i></div></div>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <div class="title reveal">
+          <small>Project Bay</small>
+          <h2>Cinematic AI robotics showcase.</h2>
+          <p>Selected projects from resume and LinkedIn profile, presented for recruiters and judges.</p>
+        </div>
+        <div class="projects">
+          <article class="panel project reveal"><span class="chip">Locomotion</span><h3>Quadruped Robot Dog</h3><p>Four-legged robot inspired by Boston Dynamics Spot, with wireless remote control and robotic locomotion system.</p><div class="stack"><span>Robotics</span><span>Control</span><span>3D Design</span><span>Embedded</span></div></article>
+          <article class="panel project reveal"><span class="chip">HRI</span><h3>Gesture-Controlled Robotic Arm</h3><p>Robotic arm controlled using real-time hand gesture recognition, sensors, and computer vision for smooth movement.</p><div class="stack"><span>OpenCV</span><span>Arduino</span><span>Python</span><span>Servos</span></div></article>
+          <article class="panel project reveal"><span class="chip">AI Assistant</span><h3>CalmNest AI Assistant</h3><p>Emotion-aware mental health assistant using facial expression recognition plus PHQ-9 and GAD-7 wellness tracking.</p><div class="stack"><span>AI</span><span>GenAI</span><span>Computer Vision</span><span>NLP</span></div></article>
+          <article class="panel project reveal"><span class="chip">IoT</span><h3>Smart Energy Meter</h3><p>IoT-based energy monitoring system with real-time tracking, remote control, usage analysis, and cost estimation.</p><div class="stack"><span>IoT</span><span>ESP8266</span><span>Sensors</span><span>Analytics</span></div></article>
+          <article class="panel project reveal"><span class="chip">Space AI</span><h3>Landslide Detection AI</h3><p>Lunar landslide and boulder detection using Chandrayaan satellite imagery and OpenCV terrain analysis.</p><div class="stack"><span>OpenCV</span><span>Geospatial</span><span>Python</span><span>Terrain Modeling</span></div></article>
+        </div>
+      </section>
+
+      <section id="experience" class="section">
+        <div class="title reveal">
+          <small>Timeline</small>
+          <h2>Experience and education.</h2>
+        </div>
+        <div class="timeline">
+          <div class="event reveal"><div class="panel"><b>Jan 2026 - Feb 2026</b><h3>Machine Learning Intern - Edunet Foundation</h3><p>AICTE and IBM SkillsBuild internship focused on AI/ML, real-world problem solving, and industry-level AI workflows.</p></div></div>
+          <div class="event reveal"><div class="panel"><b>Jun 2025 - Aug 2025</b><h3>Robotics Specialist - MyEquation Robo AI Program</h3><p>Industrial training in Robotics, Automation, AI, ROS2 simulation, teleoperation, navigation, electronics, and embedded systems.</p></div></div>
+          <div class="event reveal"><div class="panel"><b>2023 - 2027</b><h3>B.Tech ECE - Arya College of Engineering and IT</h3><p>Electronics and Communication Engineering with focus on robotics, AI, computer vision, and mechatronics systems.</p></div></div>
+        </div>
+      </section>
+
+      <section id="achievements" class="section">
+        <div class="title reveal">
+          <small>Proof Signals</small>
+          <h2>Achievements and certifications.</h2>
+        </div>
+        <div class="achievements">
+          <div class="panel achievement reveal"><div><span class="index">01</span><strong>2nd Position</strong><p class="copy">Projectathon 2.0 at Arya College.</p></div></div>
+          <div class="panel achievement reveal"><div><span class="index">02</span><strong>Hackathons</strong><p class="copy">7th in HACKSTORM, 15th in ACE Hack 5.0, plus Geo Spatial Intelligence and Bharatiya Antariksh Hackathon participation.</p></div></div>
+          <div class="panel achievement reveal"><div><span class="index">03</span><strong>IBM SkillsBuild</strong><p class="copy">Artificial Intelligence Fundamentals and AI/ML internship certificate.</p></div></div>
+          <div class="panel achievement reveal"><div><span class="index">04</span><strong>MyEquation</strong><p class="copy">Robo-AI Industrial Training Program certification.</p></div></div>
+          <div class="panel achievement reveal"><div><span class="index">05</span><strong>Google / Forage</strong><p class="copy">Gemini certificates, GenAI virtual experience, OpenCV and Python, VLSI for Beginners.</p></div></div>
+          <div class="panel achievement reveal"><div><span class="index">06</span><strong>Leadership</strong><p class="copy">Co-Lead of Robotics Club and management team member for Geo Spatial Intelligence Hackathon 2026.</p></div></div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="title reveal">
+          <small>Contact</small>
+          <h2>Let’s build intelligent systems.</h2>
+          <p>Available for internships, hackathons, freelance prototypes, robotics demos, AI products, and research-focused work.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="panel pad reveal">
+            <h3>AI Portfolio Assistant</h3>
+            <p class="copy" style="margin-top: 12px">
+              Best match: robotics, computer vision, ROS2, embedded AI, IoT, geospatial intelligence, and AI product roles.
+            </p>
+            <div class="actions">
+              <a class="btn neon" href="https://www.linkedin.com/in/mohit-saini-298066335" target="_blank">LinkedIn</a>
+              <a class="btn" href="https://github.com/mohitsaini6655" target="_blank">GitHub</a>
+            </div>
+          </div>
+          <form id="contactForm" class="panel pad reveal">
+            <div class="form-grid">
+              <input id="contactName" placeholder="Name" required />
+              <input id="contactEmail" type="email" placeholder="Email" required />
+            </div>
+            <input id="contactSubject" placeholder="Opportunity type" />
+            <textarea id="contactMessage" placeholder="Tell me about the project, role, or idea"></textarea>
+            <p id="formStatus" class="form-status">Opening your email app with this message draft.</p>
+            <button class="btn primary" type="submit">Send Message</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>Mohit Saini | Robotics Enthusiast || AI & Computer Vision Developer || ROS2 || Mechatronics Engineer</footer>
+
+    <script>
+      const canvas = document.getElementById("space");
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth * devicePixelRatio;
+        height = canvas.height = window.innerHeight * devicePixelRatio;
+        particles = Array.from({ length: Math.min(150, Math.floor(window.innerWidth / 7)) }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.8 + 0.4,
+          vx: (Math.random() - 0.5) * 0.35 * devicePixelRatio,
+          vy: (Math.random() - 0.5) * 0.35 * devicePixelRatio
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = "rgba(35, 213, 255, 0.7)";
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+
+      const roles = ["Startup Founder", "Product Strategist", "Business Problem Solver", "Technology Innovator", "Robotics & AI Enthusiast", "Entrepreneurial Builder"];
+      const typing = document.getElementById("typing");
+      let role = 0;
+      let letters = 0;
+      let deleting = false;
+
+      function typeLoop() {
+        const word = roles[role];
+        typing.textContent = word.slice(0, letters) + "|";
+        if (!deleting && letters < word.length) letters++;
+        else if (!deleting) deleting = true;
+        else if (letters > 0) letters--;
+        else {
+          deleting = false;
+          role = (role + 1) % roles.length;
+        }
+        setTimeout(typeLoop, deleting ? 45 : 80);
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+              entry.target.querySelectorAll(".counter").forEach((counter) => animateCounter(counter));
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      function animateCounter(counter) {
+        if (counter.dataset.done) return;
+        counter.dataset.done = "true";
+        const target = Number(counter.dataset.count || 0);
+        let current = 0;
+        const steps = 34;
+        const increment = target / steps;
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            counter.textContent = String(target);
+            clearInterval(timer);
+          } else {
+            counter.textContent = String(Math.max(1, Math.floor(current)));
+          }
+        }, 24);
+      }
+
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+      document.querySelectorAll(".panel").forEach((card) => {
+        card.addEventListener("mousemove", (event) => {
+          const rect = card.getBoundingClientRect();
+          const x = event.clientX - rect.left;
+          const y = event.clientY - rect.top;
+          const rotateY = ((x / rect.width) - 0.5) * 9;
+          const rotateX = ((0.5 - y / rect.height) * 9);
+          card.style.transform = `translateY(-6px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+        });
+      });
+
+      const portrait = document.getElementById("portraitTilt");
+      if (portrait) {
+        portrait.addEventListener("mousemove", (event) => {
+          const rect = portrait.getBoundingClientRect();
+          const x = event.clientX - rect.left;
+          const y = event.clientY - rect.top;
+          const rotateY = ((x / rect.width) - 0.5) * 14;
+          const rotateX = (0.5 - y / rect.height) * 14;
+          portrait.style.transform = `translateY(-10px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        });
+
+        portrait.addEventListener("mouseleave", () => {
+          portrait.style.transform = "";
+        });
+      }
+
+      const contactForm = document.getElementById("contactForm");
+      if (contactForm) {
+        contactForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const name = document.getElementById("contactName").value.trim();
+          const email = document.getElementById("contactEmail").value.trim();
+          const subjectInput = document.getElementById("contactSubject").value.trim();
+          const message = document.getElementById("contactMessage").value.trim();
+          const subject = subjectInput || "Portfolio Contact";
+          const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0AOpportunity: ${subject}%0D%0A%0D%0AMessage:%0D%0A${encodeURIComponent(message)}`;
+          document.getElementById("formStatus").classList.add("show");
+          window.location.href = `mailto:sk.mohit.saini123@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+        });
+      }
+      window.addEventListener("resize", resize);
+      resize();
+      draw();
+      typeLoop();
+    </script>
+  </body>
+</html>
